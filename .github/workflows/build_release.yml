@@ -6,7 +6,6 @@
 # - Update the `package.json` version to the specified version (when triggered
 #   by `workflow_dispatch`), commit the changes and tag it.
 # - Upload the release assets to GitHub.
-# - Publish the package to npm.
 #
 # # Usage
 #
@@ -43,7 +42,6 @@ jobs:
         with:
           fetch-depth: 0
           submodules: recursive
-          token: ${{ secrets.BOT_TOKEN }}
 
       - name: Validate and trim semver
         id: semver
@@ -76,6 +74,7 @@ jobs:
           git config user.name "GitHub Actions"
           git config user.email "actions@github.com"
 
+      # Only for manual release
       - name: Update package.json and create tag
         if: github.event_name == 'workflow_dispatch'
         run: |
